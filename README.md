@@ -64,7 +64,9 @@ every map load, so "Normal" always means the game's real default.
    ```
 
    The build verifies that the rest of the zone is byte-identical and re-extracts the
-   script to check it.
+   script to check it. The checker warns about the two `path::function` calls it cannot
+   verify without the game's scripts; to check those too, extract the scripts from your
+   `common_mp.ff` (see `gsc_analyze.py`) and pass `--rawroot <that directory>`.
 3. If Title Update 2 is installed, also build a hooked copy of it:
 
    ```

@@ -304,7 +304,9 @@ def main():
         for name, path, line, is_method, nargs in p.calls:
             ln=name.lower()
             if path:
-                if path.lower() not in pathcache: pathcache[path.lower()]=file_defs(a.rawroot, path) if a.rawroot else None
+                if not a.rawroot:
+                    print(f'WARN line {line}: {path}::{name} not checked (pass --rawroot <extracted scripts dir> to verify it)'); continue
+                if path.lower() not in pathcache: pathcache[path.lower()]=file_defs(a.rawroot, path)
                 d=pathcache[path.lower()]
                 if d is None: print(f'ERROR line {line}: cannot resolve file {path}'); bad+=1
                 elif ln not in d: print(f'ERROR line {line}: {path}::{name} not defined in that file'); bad+=1
