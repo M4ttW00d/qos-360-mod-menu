@@ -1,0 +1,16 @@
+# Never commit game data: fast files, title updates, extracted scripts, Aurora databases.
+*.ff
+*.ff.*
+*.raw
+*.xex
+*.xexp
+*.bin
+TU_*
+tu*_00000000
+game/
+backup/
+build/
+tu/
+rawfiles*/
+__pycache__/
+*.db
